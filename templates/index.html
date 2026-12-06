@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coffee Rating Application</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #120f0d; color: #f6efe9; padding: 24px; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
+    h1 { margin: 0; font-size: 1.8rem; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    input, select {
+      background: #231c18; color: #fff; border: 1px solid #3f322a;
+      padding: 10px 12px; border-radius: 8px; font-size: 0.95rem;
+    }
+    .layout { display: grid; grid-template-columns: 1fr 320px; gap: 24px; align-items: start; }
+    @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+    .card {
+      background: #1e1814; border: 1px solid #342922; border-radius: 12px;
+      padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .badge { display: inline-block; background: #332720; color: #e7c6a5; padding: 3px 8px; border-radius: 999px; font-size: 0.78rem; margin-right: 6px; }
+    .stats { display: flex; justify-content: space-between; font-size: 0.92rem; color: #dfd1c5; }
+    button {
+      background: #c87d4b; color: #120f0d; border: none; padding: 10px 12px;
+      border-radius: 8px; font-weight: 700; cursor: pointer; transition: opacity 0.15s;
+    }
+    button:hover { opacity: 0.9; }
+    .leaderboard {
+      background: #1e1814; border: 1px solid #342922; border-radius: 12px;
+      padding: 16px; position: sticky; top: 20px;
+    }
+    .leaderboard h2 { margin: 0 0 12px; font-size: 1.2rem; }
+    .lb-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 0; border-bottom: 1px solid #2e241e; font-size: 0.9rem;
+    }
+    .lb-item:last-child { border-bottom: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Coffee Rating & Voting Hub</h1>
+        <p style="margin: 4px 0 0; color: #b8a698;">Live backend vote persistence & top-rated leaderboard</p>
+      </div>
+    </header>
+
+    <div class="controls">
+      <input id="searchInput" type="text" placeholder="Search roast, origin, or type..." />
+      <select id="originFilter">
+        <option value="All">All Origins</option>
+        <option value="Brazil">Brazil</option>
+        <option value="Colombia">Colombia</option>
+        <option value="Ethiopia">Ethiopia</option>
+        <option value="India">India</option>
+      </select>
+      <select id="roastFilter">
+        <option value="All">All Roasts</option>
+        <option value="Light">Light</option>
+        <option value="Medium">Medium</option>
+        <option value="Dark">Dark</option>
+      </select>
+      <select id="sortSelect">
+        <option value="id">Default Order</option>
+        <option value="votes">Most Votes</option>
+        <option value="rating">Highest Rating</option>
+        <option value="name">Name (A–Z)</option>
+      </select>
+    </div>
+
+    <div class="layout">
+      <main id="coffeeGrid" class="grid"></main>
+      <aside class="leaderboard">
+        <h2>Top Rated Leaderboard</h2>
+        <div id="leaderboardList"></div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

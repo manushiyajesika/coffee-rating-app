@@ -1,0 +1,7 @@
+[
+  { "id": 1, "name": "Monsoon Malabar AA", "origin": "India", "roast": "Medium", "rating": 4.6, "votes": 18 },
+  { "id": 2, "name": "Yirgacheffe Kochere", "origin": "Ethiopia", "roast": "Light", "rating": 4.8, "votes": 24 },
+  { "id": 3, "name": "Cerrado Mineiro", "origin": "Brazil", "roast": "Medium", "rating": 4.3, "votes": 12 },
+  { "id": 4, "name": "Huila Supremo", "origin": "Colombia", "roast": "Dark", "rating": 4.5, "votes": 15 },
+  { "id": 5, "name": "Chikmagalur Estate", "origin": "India", "roast": "Dark", "rating": 4.4, "votes": 14 }
+]
